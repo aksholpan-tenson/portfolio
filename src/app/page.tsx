@@ -1,69 +1,318 @@
-import Image from "next/image";
+import {
+  facts,
+  learningGoals,
+  profile,
+  projects,
+  skills,
+} from "@/data/portfolio";
+
+const nav = [
+  { href: "#about", label: "About" },
+  { href: "#skills", label: "Skills" },
+  { href: "#projects", label: "Projects" },
+  { href: "#goals", label: "Goals" },
+  { href: "#contact", label: "Contact" },
+];
+
+// 12x12 pixel-art robot. P = outline, L = body, W = eye, D = pupil.
+const SPRITE = [
+  ".....PP.....",
+  ".....PP.....",
+  "..PPPPPPPP..",
+  ".PLLLLLLLLP.",
+  ".PLWWLLWWLP.",
+  ".PLWDLLWDLP.",
+  ".PLLLLLLLLP.",
+  ".PLLPPPPLLP.",
+  ".PLLLLLLLLP.",
+  "..PPPPPPPP..",
+  "..P.P..P.P..",
+  ".PP.P..P.PP.",
+];
+
+const SPRITE_COLORS: Record<string, string> = {
+  P: "#a78bfa",
+  L: "#2e1f57",
+  W: "#f5f3ff",
+  D: "#0d0b14",
+};
+
+function PixelRobot() {
+  return (
+    <svg
+      viewBox="0 0 12 12"
+      shapeRendering="crispEdges"
+      className="h-32 w-32 sm:h-44 sm:w-44"
+      aria-hidden="true"
+    >
+      {SPRITE.flatMap((row, y) =>
+        row
+          .split("")
+          .map((c, x) =>
+            c === "." ? null : (
+              <rect
+                key={`${x}-${y}`}
+                x={x}
+                y={y}
+                width={1}
+                height={1}
+                fill={SPRITE_COLORS[c]}
+              />
+            ),
+          ),
+      )}
+    </svg>
+  );
+}
+
+function Section({
+  id,
+  index,
+  title,
+  children,
+}: {
+  id: string;
+  index: string;
+  title: string;
+  children: React.ReactNode;
+}) {
+  return (
+    <section id={id} className="scroll-mt-24 py-14 sm:py-20">
+      <h2 className="mb-10 flex items-center gap-3 font-pixel text-base sm:text-xl">
+        <span className="text-accent">{index}</span>
+        <span>{title}</span>
+        <span className="h-1 flex-1 bg-border" aria-hidden="true" />
+      </h2>
+      {children}
+    </section>
+  );
+}
+
+function Tag({ children }: { children: React.ReactNode }) {
+  return (
+    <li className="border-2 border-accent-dark px-2 py-0.5 text-sm text-accent">
+      {children}
+    </li>
+  );
+}
 
 export default function Home() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.tsx
-            </code>{" "}
-            file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
+    <>
+      <header className="sticky top-0 z-10 border-b-4 border-border bg-background/90 backdrop-blur">
+        <div className="mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-x-6 gap-y-3 px-5 py-4">
+          <a href="#" className="pixel-link font-pixel text-xs text-accent">
+            AA<span className="text-foreground">.dev</span>
           </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+          <nav className="flex flex-wrap gap-x-5 gap-y-2 text-base text-muted">
+            {nav.map((item) => (
+              <a
+                key={item.href}
+                href={item.href}
+                className="pixel-link hover:text-accent"
+              >
+                {item.label}
+              </a>
+            ))}
+          </nav>
         </div>
+      </header>
+
+      <main className="mx-auto w-full max-w-5xl flex-1 px-5">
+        {/* 1. Hero */}
+        <section className="flex flex-col-reverse items-start gap-10 py-16 sm:py-24 md:flex-row md:items-center md:justify-between">
+          <div className="max-w-2xl">
+            <p className="mb-6 font-pixel text-[10px] text-accent sm:text-xs">
+              &gt; PLAYER 1 READY
+            </p>
+            <h1 className="font-pixel text-2xl leading-snug sm:text-4xl sm:leading-snug">
+              {profile.name}
+              <span className="cursor" aria-hidden="true" />
+            </h1>
+            <p className="mt-5 text-lg text-accent">{profile.role}</p>
+            <p className="mt-5 text-lg leading-relaxed text-muted sm:text-xl">
+              {profile.intro}
+            </p>
+            <div className="mt-10 flex flex-wrap gap-5">
+              <a href="#projects" className="pixel-btn pixel-btn-primary">
+                View projects
+              </a>
+              <a href="#contact" className="pixel-btn pixel-btn-ghost">
+                Contact me
+              </a>
+            </div>
+          </div>
+          <PixelRobot />
+        </section>
+
+        {/* 2. About */}
+        <Section id="about" index="01" title="About Me">
+          <div className="grid gap-10 lg:grid-cols-[1.1fr_1fr]">
+            <div className="space-y-4 text-lg leading-relaxed text-muted">
+              {profile.about.map((p) => (
+                <p key={p}>{p}</p>
+              ))}
+              <p>
+                Languages:{" "}
+                <span className="text-foreground">
+                  {profile.languages.join(" · ")}
+                </span>
+              </p>
+            </div>
+            <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-1">
+              {facts.map((fact) => (
+                <li key={fact.label} className="pixel-box p-4">
+                  <p className="font-pixel text-[9px] text-accent">
+                    {fact.label.toUpperCase()}
+                  </p>
+                  <p className="mt-2 text-lg">{fact.title}</p>
+                  <p className="text-muted">{fact.text}</p>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </Section>
+
+        {/* 3. Technical skills */}
+        <Section id="skills" index="02" title="Technical Skills">
+          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            {skills.map((group) => (
+              <div key={group.category} className="pixel-box p-5">
+                <h3 className="font-pixel text-[10px] leading-relaxed text-accent">
+                  {group.category}
+                </h3>
+                <ul className="mt-4 space-y-1.5 text-lg">
+                  {group.items.map((item) => (
+                    <li key={item} className="flex gap-2">
+                      <span className="text-accent" aria-hidden="true">
+                        ▸
+                      </span>
+                      {item}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </div>
+        </Section>
+
+        {/* 4. Projects */}
+        <Section id="projects" index="03" title="Projects">
+          <div className="grid gap-6 md:grid-cols-2">
+            {projects.map((project) => (
+              <article
+                key={project.title}
+                className="pixel-box pixel-box-hover flex flex-col p-5"
+              >
+                <h3 className="font-pixel text-xs leading-relaxed">
+                  {project.title}
+                </h3>
+                <p className="mt-3 text-accent">{project.context}</p>
+                <ul className="mt-4 flex-1 space-y-2 text-muted">
+                  {project.points.map((point) => (
+                    <li key={point} className="flex gap-2">
+                      <span className="text-accent" aria-hidden="true">
+                        ■
+                      </span>
+                      <span>{point}</span>
+                    </li>
+                  ))}
+                </ul>
+                <ul className="mt-5 flex flex-wrap gap-2">
+                  {project.tags.map((tag) => (
+                    <Tag key={tag}>{tag}</Tag>
+                  ))}
+                </ul>
+                {project.href && (
+                  <a
+                    href={project.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="pixel-link mt-5 self-start font-pixel text-[10px] text-accent hover:underline"
+                  >
+                    View on GitHub ↗
+                  </a>
+                )}
+              </article>
+            ))}
+          </div>
+        </Section>
+
+        {/* 5. Learning goals */}
+        <Section id="goals" index="04" title="Learning Goals">
+          <ol className="space-y-5">
+            {learningGoals.map((goal, i) => (
+              <li key={goal.title} className="pixel-box flex gap-5 p-5">
+                <span className="font-pixel text-sm text-accent">
+                  Q{i + 1}
+                </span>
+                <div>
+                  <h3 className="text-xl">{goal.title}</h3>
+                  <p className="mt-1 text-lg text-muted">{goal.text}</p>
+                </div>
+              </li>
+            ))}
+          </ol>
+        </Section>
+
+        {/* 6. Contact */}
+        <Section id="contact" index="05" title="Contact">
+          <div className="pixel-box p-6 sm:p-10">
+            <p className="max-w-xl text-lg text-muted">
+              Open to AI Developer Internship opportunities. The best way to
+              reach me is by email or Telegram.
+            </p>
+            <ul className="mt-6 space-y-3 text-lg">
+              {[
+                { label: "Email", value: profile.email, href: `mailto:${profile.email}` },
+                { label: "Telegram", value: profile.telegramHandle, href: profile.telegram },
+              ].map((c) => (
+                <li key={c.label} className="flex flex-wrap items-baseline gap-x-4">
+                  <span className="w-24 font-pixel text-[9px] text-muted">
+                    {c.label.toUpperCase()}
+                  </span>
+                  <a
+                    href={c.href}
+                    {...(c.href.startsWith("http")
+                      ? { target: "_blank", rel: "noopener noreferrer" }
+                      : {})}
+                    className="pixel-link break-all text-accent hover:underline"
+                  >
+                    {c.value}
+                  </a>
+                </li>
+              ))}
+            </ul>
+            <div className="mt-8 flex flex-wrap gap-5">
+              <a
+                href={profile.github}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="pixel-btn pixel-btn-primary"
+              >
+                GitHub ↗
+              </a>
+              <a
+                href={profile.linkedin}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="pixel-btn pixel-btn-ghost"
+              >
+                LinkedIn ↗
+              </a>
+            </div>
+          </div>
+        </Section>
       </main>
-    </div>
+
+      <footer className="border-t-4 border-border py-8 text-center font-pixel text-[9px] text-muted">
+        © <Year /> {profile.name.toUpperCase()}
+      </footer>
+    </>
   );
+}
+
+async function Year() {
+  "use cache";
+  return new Date().getFullYear();
 }

@@ -1,26 +1,133 @@
 @import "tailwindcss";
 
+/* Dark pixel theme with subtle purple accents */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  color-scheme: dark;
+  --background: #0d0b14;
+  --foreground: #ece8f5;
+  --muted: #9b94ad;
+  --card: #16131f;
+  --border: #2c2640;
+  --accent: #a78bfa;
+  --accent-dark: #5b3fa8;
+  --px: 4px; /* size of one "pixel" in borders and shadows */
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-muted: var(--muted);
+  --color-card: var(--card);
+  --color-border: var(--border);
+  --color-accent: var(--accent);
+  --color-accent-dark: var(--accent-dark);
+  --font-sans: var(--font-pixelify), ui-monospace, monospace;
+  --font-pixel: var(--font-press-start), ui-monospace, monospace;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
 }
 
 body {
-  background: var(--background);
+  background-color: var(--background);
+  /* faint pixel grid */
+  background-image:
+    linear-gradient(rgb(167 139 250 / 0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(167 139 250 / 0.035) 1px, transparent 1px);
+  background-size: 16px 16px;
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+}
+
+::selection {
+  background: var(--accent);
+  color: var(--background);
+}
+
+/* Box with "notched" pixel corners, drawn with box-shadows */
+.pixel-box {
+  --edge: var(--border);
+  background: var(--card);
+  box-shadow:
+    0 calc(var(--px) * -1) 0 0 var(--edge),
+    0 var(--px) 0 0 var(--edge),
+    calc(var(--px) * -1) 0 0 0 var(--edge),
+    var(--px) 0 0 0 var(--edge),
+    calc(var(--px) * 2) calc(var(--px) * 2) 0 0 rgb(0 0 0 / 0.45);
+  transition: box-shadow 0.1s steps(2);
+}
+
+.pixel-box-hover:hover {
+  --edge: var(--accent);
+}
+
+/* Pixel button */
+.pixel-btn {
+  --edge: var(--accent);
+  display: inline-block;
+  font-family: var(--font-pixel);
+  font-size: 0.7rem;
+  line-height: 1;
+  padding: 1rem 1.25rem;
+  box-shadow:
+    0 calc(var(--px) * -1) 0 0 var(--edge),
+    0 var(--px) 0 0 var(--edge),
+    calc(var(--px) * -1) 0 0 0 var(--edge),
+    var(--px) 0 0 0 var(--edge),
+    inset 0 calc(var(--px) * -1) 0 0 rgb(0 0 0 / 0.3);
+  transition: transform 0.05s steps(1);
+}
+
+.pixel-btn:active {
+  transform: translateY(var(--px));
+}
+
+.pixel-btn:focus-visible,
+.pixel-link:focus-visible {
+  outline: var(--px) dashed var(--accent);
+  outline-offset: calc(var(--px) * 2);
+}
+
+.pixel-btn-primary {
+  background: var(--accent);
+  color: var(--background);
+}
+
+.pixel-btn-primary:hover {
+  background: #c4b5fd;
+}
+
+.pixel-btn-ghost {
+  background: transparent;
+  color: var(--accent);
+}
+
+.pixel-btn-ghost:hover {
+  background: rgb(167 139 250 / 0.1);
+}
+
+/* Blinking terminal cursor */
+.cursor {
+  display: inline-block;
+  width: 0.6em;
+  height: 1em;
+  margin-left: 0.25em;
+  vertical-align: -0.1em;
+  background: var(--accent);
+  animation: blink 1s steps(1) infinite;
+}
+
+@keyframes blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .cursor {
+    animation: none;
+  }
 }
