@@ -5,6 +5,9 @@ import {
   projects,
   skills,
 } from "@/data/portfolio";
+import { BubbleField } from "@/components/BubbleField";
+import { DesktopPetScene } from "@/components/DesktopPetScene";
+import { PixelSprite } from "@/components/PixelSprite";
 
 const nav = [
   { href: "#about", label: "About" },
@@ -31,37 +34,25 @@ const SPRITE = [
 ];
 
 const SPRITE_COLORS: Record<string, string> = {
-  P: "#a78bfa",
-  L: "#2e1f57",
-  W: "#f5f3ff",
-  D: "#0d0b14",
+  P: "#5cc8ff",
+  L: "#123a73",
+  W: "#f0f9ff",
+  D: "#051230",
 };
+
+const desktopPet = projects.find((p) => p.title === "Desktop Pet");
 
 function PixelRobot() {
   return (
-    <svg
-      viewBox="0 0 12 12"
-      shapeRendering="crispEdges"
-      className="h-32 w-32 sm:h-44 sm:w-44"
-      aria-hidden="true"
-    >
-      {SPRITE.flatMap((row, y) =>
-        row
-          .split("")
-          .map((c, x) =>
-            c === "." ? null : (
-              <rect
-                key={`${x}-${y}`}
-                x={x}
-                y={y}
-                width={1}
-                height={1}
-                fill={SPRITE_COLORS[c]}
-              />
-            ),
-          ),
-      )}
-    </svg>
+    <div className="hero-orb shrink-0">
+      <div className="float">
+        <PixelSprite
+          rows={SPRITE}
+          colors={SPRITE_COLORS}
+          className="h-28 w-28 sm:h-36 sm:w-36"
+        />
+      </div>
+    </div>
   );
 }
 
@@ -81,7 +72,7 @@ function Section({
       <h2 className="mb-10 flex items-center gap-3 font-pixel text-base sm:text-xl">
         <span className="text-accent">{index}</span>
         <span>{title}</span>
-        <span className="h-1 flex-1 bg-border" aria-hidden="true" />
+        <span className="heading-rail" aria-hidden="true" />
       </h2>
       {children}
     </section>
@@ -90,7 +81,7 @@ function Section({
 
 function Tag({ children }: { children: React.ReactNode }) {
   return (
-    <li className="border-2 border-accent-dark px-2 py-0.5 text-sm text-accent">
+    <li className="border-2 border-accent-dark bg-accent-dark/20 px-2 py-0.5 text-sm text-accent">
       {children}
     </li>
   );
@@ -99,7 +90,8 @@ function Tag({ children }: { children: React.ReactNode }) {
 export default function Home() {
   return (
     <>
-      <header className="sticky top-0 z-10 border-b-4 border-border bg-background/90 backdrop-blur">
+      <BubbleField />
+      <header className="glass-bar sticky top-0 z-10 border-b-4 border-border">
         <div className="mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-x-6 gap-y-3 px-5 py-4">
           <a href="#" className="pixel-link font-pixel text-xs text-accent">
             AA<span className="text-foreground">.dev</span>
@@ -143,6 +135,11 @@ export default function Home() {
             </div>
           </div>
           <PixelRobot />
+        </section>
+
+        {/* Desktop pet animation, a nod to my Desktop Pet project */}
+        <section aria-label="Desktop Pet animation" className="pb-6">
+          <DesktopPetScene href={desktopPet?.href} />
         </section>
 
         {/* 2. About */}

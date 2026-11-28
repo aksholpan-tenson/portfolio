@@ -15,8 +15,11 @@ dark, pixel-art visual style.
 
 - Sections: Hero, About Me, Technical Skills, Projects, Learning Goals, Contact
 - Responsive layout for desktop and mobile
-- Dark theme with purple accents, pixel-style cards and buttons
-- Visible keyboard focus states; the blinking cursor respects `prefers-reduced-motion`
+- Dark blue theme with a touch of Frutiger Aero: glossy aqua buttons with a shine
+  effect, glassy pixel cards and slowly rising bubbles in the background
+- Animated scene inspired by my [Desktop Pet](https://github.com/aksholpan-tenson/desktop-pet)
+  app: a pixel cat carries files across the "desktop" into the matching folder
+- Visible keyboard focus states; all animations respect `prefers-reduced-motion`
 - Statically prerendered page
 - All text content kept in one data file, separate from the layout
 
@@ -27,9 +30,13 @@ src/
   app/
     layout.tsx      # root layout, fonts, page metadata
     page.tsx        # page sections and components
-    globals.css     # theme colors and pixel styles
+    globals.css     # theme colors, pixel styles and animations
   data/
     portfolio.ts    # all site content (profile, skills, projects, goals, contacts)
+  components/
+    PixelSprite.tsx     # draws pixel-art sprites from text rows
+    BubbleField.tsx     # background bubbles
+    DesktopPetScene.tsx # animated desktop pet cat
 ```
 
 To update the content, edit `src/data/portfolio.ts`.
