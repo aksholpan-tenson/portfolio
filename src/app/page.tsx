@@ -162,7 +162,7 @@ export default function Home() {
             <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-1">
               {facts.map((fact) => (
                 <li key={fact.label} className="pixel-box p-4">
-                  <p className="font-pixel text-[9px] text-accent">
+                  <p className="font-pixel text-[10px] text-accent">
                     {fact.label.toUpperCase()}
                   </p>
                   <p className="mt-2 text-lg">{fact.title}</p>
@@ -228,6 +228,7 @@ export default function Home() {
                     href={project.href}
                     target="_blank"
                     rel="noopener noreferrer"
+                    aria-label={`${project.title} source code on GitHub`}
                     className="pixel-link mt-5 self-start font-pixel text-[10px] text-accent hover:underline"
                   >
                     View on GitHub ↗
@@ -263,25 +264,30 @@ export default function Home() {
               reach me is by email or Telegram.
             </p>
             <ul className="mt-6 space-y-3 text-lg">
-              {[
-                { label: "Email", value: profile.email, href: `mailto:${profile.email}` },
-                { label: "Telegram", value: profile.telegramHandle, href: profile.telegram },
-              ].map((c) => (
-                <li key={c.label} className="flex flex-wrap items-baseline gap-x-4">
-                  <span className="w-24 font-pixel text-[9px] text-muted">
-                    {c.label.toUpperCase()}
-                  </span>
-                  <a
-                    href={c.href}
-                    {...(c.href.startsWith("http")
-                      ? { target: "_blank", rel: "noopener noreferrer" }
-                      : {})}
-                    className="pixel-link break-all text-accent hover:underline"
-                  >
-                    {c.value}
-                  </a>
-                </li>
-              ))}
+              <li className="flex flex-wrap items-baseline gap-x-4">
+                <span className="w-24 font-pixel text-[10px] text-muted">
+                  EMAIL
+                </span>
+                <a
+                  href={`mailto:${profile.email}`}
+                  className="pixel-link break-all text-accent hover:underline"
+                >
+                  {profile.email}
+                </a>
+              </li>
+              <li className="flex flex-wrap items-baseline gap-x-4">
+                <span className="w-24 font-pixel text-[10px] text-muted">
+                  TELEGRAM
+                </span>
+                <a
+                  href={profile.telegram}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="pixel-link break-all text-accent hover:underline"
+                >
+                  {profile.telegramHandle}
+                </a>
+              </li>
             </ul>
             <div className="mt-8 flex flex-wrap gap-5">
               <a
@@ -305,7 +311,7 @@ export default function Home() {
         </Section>
       </main>
 
-      <footer className="border-t-4 border-border py-8 text-center font-pixel text-[9px] text-muted">
+      <footer className="border-t-4 border-border px-5 py-8 text-center font-pixel text-[10px] leading-relaxed text-muted">
         © <Year /> {profile.name.toUpperCase()}
       </footer>
     </>

@@ -1,14 +1,16 @@
-// All site content lives here, based on my resume. Edit this file to update the site text.
+// All site content lives here: based on my resume and verified project sources.
+// Edit this file to update the site text. Do not add private data (e.g. phone).
 
 export const profile = {
   name: "Aksholpan Amanzholkyzy",
-  role: "Cybersecurity Student · Software Development · CTF",
+  role: "Aspiring AI Product Engineer · Cybersecurity Student",
   intro:
-    "Cybersecurity student at Astana IT University with hands-on experience in software development, LLM integration and robotics. Looking for an AI Developer Internship.",
+    "Cybersecurity student at Astana IT University with hands-on experience in Python, Django and LLM integration. I learn independently, build real things and am looking for an AI Developer Internship.",
   about: [
     "I study at the School of Cybersecurity at Astana IT University (expected graduation: 2028).",
-    "During my internship at G7 Exclusive I contributed to an LLM-powered task management system that uses Retrieval-Augmented Generation and local language models.",
-    "I actively develop my cybersecurity skills through CTF challenges and the CREST CCT APP Preparation Skill Path on Hack The Box Academy.",
+    "During my internship at G7 Exclusive I worked on a Task Manager project: I contributed to its backend and frontend and integrated LLM features using Retrieval-Augmented Generation and local language models.",
+    "I use AI-assisted development tools in my everyday work, and I review, test and understand the code they help me write. I want to grow into an AI Product Engineer who turns models into useful products.",
+    "Alongside development I practise cybersecurity through CTF challenges and the CREST CCT APP Preparation Skill Path on Hack The Box Academy.",
   ],
   email: "tentenson51@gmail.com",
   linkedin: "https://www.linkedin.com/in/aksholpan-amanzholkyzy-365a64316/",
@@ -48,7 +50,13 @@ export const skills = [
   },
   {
     category: "Development",
-    items: ["Django", "Backend development", "Frontend development"],
+    items: [
+      "Python",
+      "Django",
+      "Backend development",
+      "Frontend development",
+      "Git",
+    ],
   },
   {
     category: "Cybersecurity",
@@ -82,23 +90,24 @@ export type Project = {
 
 export const projects: Project[] = [
   {
-    title: "LLM-Powered Task Management System",
+    title: "LLM-Powered Task Manager",
     context: "Internship · G7 Exclusive · August 2026",
     points: [
-      "Contributed to backend and frontend development of the system.",
-      "Integrated LLM capabilities into company workspaces.",
-      "Worked with Retrieval-Augmented Generation (RAG) for context-aware information retrieval.",
+      "Contributed to backend and frontend development of the Task Manager.",
+      "Integrated LLM capabilities into company workspaces using a local model (Qwen 7B via Ollama).",
+      "Worked with Retrieval-Augmented Generation (LlamaIndex) for context-aware information retrieval.",
     ],
-    tags: ["Qwen 7B", "Django", "LlamaIndex", "Ollama", "RAG"],
+    tags: ["Python", "Django", "Qwen 7B", "Ollama", "LlamaIndex", "RAG"],
   },
   {
     title: "Desktop Pet",
-    context: "Personal project · Open source on GitHub",
+    context: "Personal project · Desktop app",
     points: [
-      "A desktop pet application built with Tauri.",
-      "Rust on the native side, HTML, CSS and JavaScript for the interface.",
+      "An animated cat that lives at the bottom of the screen in a transparent, always-on-top window.",
+      "Watches the Desktop folder and moves files into categorized folders (Documents, Images, Archives and more) by file extension.",
+      "Keeps a move journal so the last move can be undone with a right-click; handles name conflicts and moves across drives.",
     ],
-    tags: ["Tauri", "Rust", "JavaScript"],
+    tags: ["Tauri 2", "Rust", "JavaScript"],
     href: "https://github.com/aksholpan-tenson/desktop-pet",
   },
   {
@@ -123,8 +132,12 @@ export const projects: Project[] = [
 
 export const learningGoals = [
   {
-    title: "Grow as an AI developer",
-    text: "Build on my internship work with local LLMs and RAG (Ollama, LlamaIndex) and gain more real-world experience through an AI Developer Internship.",
+    title: "Grow into an AI Product Engineer",
+    text: "Build on my internship work with local LLMs and RAG (Ollama, LlamaIndex) and learn how AI features are designed, shipped and maintained in real products.",
+  },
+  {
+    title: "Contribute to a real product team",
+    text: "Gain experience in an international team through an AI Developer Internship: code review, collaboration and responsible use of AI-assisted development.",
   },
   {
     title: "Complete the CREST CCT APP path",
