@@ -15,6 +15,9 @@ dark, pixel-art visual style.
 
 ## Features
 
+- Two languages: English (`/en`) and Russian (`/ru`) with an EN | RU switch in
+  the header. Opening `/` picks the language from the saved choice or the browser
+  language (`src/proxy.ts`)
 - Sections: Hero, About Me, Technical Skills, Projects, Learning Goals, Contact
 - Responsive layout for desktop and mobile
 - Dark blue theme with a touch of Frutiger Aero: glossy aqua buttons with a shine
@@ -30,18 +33,23 @@ dark, pixel-art visual style.
 ```
 src/
   app/
-    layout.tsx      # root layout, fonts, page metadata
-    page.tsx        # page sections and components
+    [lang]/
+      layout.tsx    # root layout per language, fonts, page metadata
+      page.tsx      # page sections and components
     globals.css     # theme colors, pixel styles and animations
   data/
-    portfolio.ts    # all site content (profile, skills, projects, goals, contacts)
+    portfolio.ts    # all site content in English and Russian
+  i18n.ts           # supported languages
+  proxy.ts          # redirects / to /en or /ru
   components/
     PixelSprite.tsx     # draws pixel-art sprites from text rows
     BubbleField.tsx     # background bubbles
     DesktopPetScene.tsx # animated desktop pet cat
+    LanguageSwitch.tsx  # EN | RU switch
 ```
 
-To update the content, edit `src/data/portfolio.ts`.
+To update the content, edit `src/data/portfolio.ts` (both the `en` and `ru` objects;
+TypeScript reports an error if the Russian version misses a field).
 
 ## Getting started
 

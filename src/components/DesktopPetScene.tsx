@@ -73,14 +73,27 @@ const CATEGORIES = [
   { name: "Music", color: "#e5489a" },
 ];
 
-export function DesktopPetScene({ href }: { href?: string }) {
+export type PetSceneText = {
+  windowTitle: string;
+  bubble: string; // "{folder}" is replaced with the folder name
+  caption: string;
+  link: string;
+};
+
+export function DesktopPetScene({
+  href,
+  text,
+}: {
+  href?: string;
+  text: PetSceneText;
+}) {
   const [index, setIndex] = useState(0);
   const category = CATEGORIES[index];
 
   return (
     <figure className="aero-window">
       <div className="aero-titlebar">
-        <span className="truncate">desktop-pet.exe — tidying up the Desktop</span>
+        <span className="truncate">{text.windowTitle}</span>
         <span className="flex gap-1.5" aria-hidden="true">
           <span className="aero-control">_</span>
           <span className="aero-control">□</span>
@@ -131,13 +144,11 @@ export function DesktopPetScene({ href }: { href?: string }) {
           <span className="pet-folder-label">{category.name}</span>
         </div>
 
-        <p className="pet-bubble">Moved to {category.name}!</p>
+        <p className="pet-bubble">{text.bubble.replace("{folder}", category.name)}</p>
       </div>
 
       <figcaption className="flex flex-wrap items-center justify-between gap-3 px-4 py-3 text-base text-muted">
-        <span>
-          My Desktop Pet: a cat that sorts files on the Desktop into folders.
-        </span>
+        <span>{text.caption}</span>
         {href && (
           <a
             href={href}
@@ -145,7 +156,7 @@ export function DesktopPetScene({ href }: { href?: string }) {
             rel="noopener noreferrer"
             className="pixel-link font-pixel text-[10px] text-accent hover:underline"
           >
-            See the project ↗
+            {text.link}
           </a>
         )}
       </figcaption>
